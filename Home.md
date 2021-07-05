@@ -77,14 +77,14 @@ eeprom@51{
 
 ## Testing Codes
 
-#Shell Scripts
+### Shell Scripts
 
 Both the EEPROMS were attempted to test through [this Driver](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842160/Cadence+I2C+Driver) after making some necessary changes to accommodate our design.
 
 The final shell script can be found at -> ELM_Bring_up_Petalinux/I2C/Shell_Scripts/
 
 
-#C Program
+### C Program
 
 We also attempted to test both the EEPROMS using **i2cset** and **i2cget** with the help of a C program which could be compiled directly on the board.
 
