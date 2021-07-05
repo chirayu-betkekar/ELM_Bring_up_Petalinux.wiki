@@ -81,14 +81,13 @@ eeprom@51{
 
 Both the EEPROMS were attempted to test through [this Driver](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842160/Cadence+I2C+Driver) after making some necessary changes to accommodate our design.
 
+But we first need to Instantiate the Device before executing the code by-
+ > echo eeprom 0x50 > /sys/bus/i2c/devices/i2c-0/new_device 
+- and
+ > echo eeprom 0x51 > /sys/bus/i2c/devices/i2c-0/new_device
+- for the utility and MAC eeprom respectively
+
 The final shell script can be found at -> ELM_Bring_up_Petalinux/I2C/Shell_Scripts/
-
-
-### C Program
-
-We also attempted to test both the EEPROMS using **i2cset** and **i2cget** with the help of a C program which could be compiled directly on the board.
-
-This file can be found at -> ELM_Bring_up_Petalinux/I2C/C_program/
 
 The script can be executed using 
  > ./i2c_eeprom_helper.sh i2c 0 16
@@ -97,6 +96,19 @@ where
  - `i2c` The EEPROM to test in the /sys filesystem, a full path.
  - `0` is the offfset from the start of the EEPROM, this allows multiple tests to be run at the same time on the same EEPROM.
  - `16` is the number of bytes to read/write at the offset from the start of the EEPROM.
+
+
+### C Program
+
+We also attempted to test both the EEPROMS using [i2cset](https://manpages.debian.org/unstable/i2c-tools/i2cset.8.en.html) and [i2cget](https://manpages.debian.org/unstable/i2c-tools/i2cget.8.en.html) with the help of a C program which could be compiled directly on the board.
+
+This file can be found at -> ELM_Bring_up_Petalinux/I2C/C_program/
+
+The configuration file can be executed as follows: 
+ > gcc eeprom_config.c -o 'name of the executable file' 
+- and then,
+
+ > ./'name of the executable file'
 
 # Clock Synthesizers
 ## Configuration of Si5344
